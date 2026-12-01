@@ -3,8 +3,10 @@ a{color:#055D9E}a:hover{color:#002D4F}
 img{max-width:100%}
 .top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:16px 64px;background:#FFFFFF;border-bottom:1px solid #E3DCCB}
 .top .logo{height:46px;width:auto;display:block}
-.top nav{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.top nav a{color:#002D4F;text-decoration:none}.top nav a:hover{color:#055D9E}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.top nav a{display:inline-flex;flex-direction:column;align-items:center;padding:9px 12px;color:#002D4F;text-decoration:none;transition:background .2s ease,color .2s ease}
+.top nav a::after{content:attr(data-label);font-weight:700;height:0;overflow:hidden;visibility:hidden}
+.top nav a:hover,.top nav a:focus-visible{background:#002D4F;color:#FFFFFF;font-weight:700;outline:none}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;background:#002D4F;color:#F4F1EA;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em}
 .btn:hover{background:#055D9E;color:#F4F1EA}
 .btn.ghost{background:transparent;border:1px solid #002D4F;color:#002D4F}.btn.ghost:hover{background:#002D4F;color:#F4F1EA}
