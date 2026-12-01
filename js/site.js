@@ -235,3 +235,131 @@
     });
   }
 })();
+
+/* ---------- Agenda: "Agendar conversa" abre a escolha de dia e horário ---------- */
+(function () {
+  'use strict';
+  var WA = '5511954231336';
+  var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var DIAS_C = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var MESES_C = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+  var HORAS = [['Manhã', ['09:00', '10:30']], ['Tarde', ['14:00', '16:00']], ['Noite', ['18:30']]];
+  var FORMATOS = ['Vídeo', 'Presencial (SP)', 'WhatsApp'];
+
+  var css = '' +
+    '.rl-ag-ov{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,26,46,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}' +
+    '.rl-ag-ov.open{display:flex}' +
+    '.rl-ag{position:relative;width:100%;max-width:720px;max-height:92vh;overflow:auto;background:#FFFFFF;border-top:3px solid #B78F3C;box-shadow:0 40px 90px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;color:#201E1E;animation:rl-ag-in .35s ease both}' +
+    '@keyframes rl-ag-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}' +
+    '.rl-ag-hd{display:flex;align-items:center;gap:16px;padding:28px 32px 20px;border-bottom:1px solid #EFE9DC}' +
+    '.rl-ag-hd img{width:40px;height:auto}' +
+    '.rl-ag-hd h2{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.1;color:#002D4F}' +
+    '.rl-ag-hd p{margin:4px 0 0;font-size:14px;color:#4A4D55}' +
+    '.rl-ag-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:#002D4F;cursor:pointer}' +
+    '.rl-ag-x:hover{color:#B78F3C}' +
+    '.rl-ag-bd{display:flex;flex-direction:column;gap:24px;padding:24px 32px 32px}' +
+    '.rl-ag-lb{display:block;margin:0 0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#055D9E}' +
+    '.rl-ag-row{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.rl-ag-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}' +
+    '.rl-ag-b{min-height:44px;padding:8px 14px;border:1px solid #D8CFBC;background:#FFFFFF;color:#002D4F;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}' +
+    '.rl-ag-b:hover{border-color:#B78F3C}' +
+    '.rl-ag-b[aria-pressed="true"]{background:#002D4F;border-color:#002D4F;color:#FFFFFF;font-weight:600}' +
+    '.rl-ag-day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px}' +
+    '.rl-ag-day .d{font-size:11px;letter-spacing:.14em;color:#055D9E}' +
+    '.rl-ag-day .n{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;line-height:1}' +
+    '.rl-ag-day .m{font-size:10px;letter-spacing:.14em;color:#8A8D94}' +
+    '.rl-ag-day[aria-pressed="true"] .d,.rl-ag-day[aria-pressed="true"] .m{color:#E3CF59}' +
+    '.rl-ag-per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}' +
+    '.rl-ag-per span{display:block;margin-bottom:6px;font-size:12px;color:#5A5D64}' +
+    '.rl-ag-per .rl-ag-b{width:100%;margin-bottom:6px}' +
+    '.rl-ag-in{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+    '.rl-ag-in label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#4A4D55}' +
+    '.rl-ag-in input{min-height:46px;padding:0 14px;border:1px solid #D8CFBC;font:inherit;font-size:15px}' +
+    '.rl-ag-in input:focus{outline:2px solid #002D4F;outline-offset:-1px}' +
+    '.rl-ag-sum{padding:16px 18px;background:#F4F1EA;border-left:2px solid #B78F3C;font-size:15px;line-height:1.5;color:#002D4F}' +
+    '.rl-ag-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;background:#002D4F;color:#FFFFFF;font:inherit;font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer}' +
+    '.rl-ag-go:hover{background:#055D9E}.rl-ag-go[disabled]{background:#AEB7C0;cursor:not-allowed}' +
+    '.rl-ag-note{margin:0;font-size:12px;line-height:1.5;color:#5A5D64;text-align:center}' +
+    '@media (max-width:600px){.rl-ag-hd,.rl-ag-bd{padding-left:20px;padding-right:20px}.rl-ag-days{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.rl-ag-in,.rl-ag-per{grid-template-columns:1fr}.rl-ag-day .n{font-size:22px}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  // próximos 10 dias úteis, começando amanhã
+  var dias = [], d = new Date(); d.setHours(12, 0, 0, 0);
+  while (dias.length < 10) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) dias.push(new Date(d)); }
+
+  var S = { fmt: 'Vídeo', dia: null, hora: null };
+  var ov = document.createElement('div');
+  ov.className = 'rl-ag-ov';
+  ov.innerHTML =
+    '<div class="rl-ag" role="dialog" aria-modal="true" aria-labelledby="rl-ag-t">' +
+      '<button type="button" class="rl-ag-x" aria-label="Fechar">×</button>' +
+      '<div class="rl-ag-hd"><img src="/img/brasao.png?v=2" alt=""><div><h2 id="rl-ag-t">Agende uma conversa</h2><p>Escolha o melhor dia e horário para você. É sem compromisso.</p></div></div>' +
+      '<div class="rl-ag-bd">' +
+        '<div><span class="rl-ag-lb">Como prefere conversar</span><div class="rl-ag-row" data-g="fmt"></div></div>' +
+        '<div><span class="rl-ag-lb">Escolha o dia</span><div class="rl-ag-days" data-g="dia"></div></div>' +
+        '<div><span class="rl-ag-lb">Escolha o horário</span><div class="rl-ag-per" data-g="hora"></div></div>' +
+        '<div class="rl-ag-in"><label>Seu nome<input type="text" autocomplete="name" data-f="nome"></label><label>Seu WhatsApp<input type="tel" autocomplete="tel" data-f="tel"></label></div>' +
+        '<div class="rl-ag-sum" aria-live="polite"></div>' +
+        '<button type="button" class="rl-ag-go" disabled>Confirmar pelo WhatsApp</button>' +
+        '<p class="rl-ag-note">Ao confirmar, abrimos o WhatsApp com o seu pedido pronto. O Matheus responde confirmando o horário.</p>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(ov);
+  var $ = function (q) { return ov.querySelector(q); };
+
+  function btn(label, html, pressed, on) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rl-ag-b';
+    if (html) b.innerHTML = html; else b.textContent = label;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.addEventListener('click', on);
+    return b;
+  }
+  function fmtData(x) { return DIAS[x.getDay()].charAt(0).toUpperCase() + DIAS[x.getDay()].slice(1) + ', ' + x.getDate() + ' de ' + MESES[x.getMonth()]; }
+  function render() {
+    var g = $('[data-g="fmt"]'); g.innerHTML = '';
+    FORMATOS.forEach(function (f) { g.appendChild(btn(f, null, S.fmt === f, function () { S.fmt = f; render(); })); });
+    g = $('[data-g="dia"]'); g.innerHTML = '';
+    dias.forEach(function (x, i) {
+      var b = btn(null, '<span class="d">' + DIAS_C[x.getDay()] + '</span><span class="n">' + x.getDate() + '</span><span class="m">' + MESES_C[x.getMonth()] + '</span>', S.dia === i, function () { S.dia = i; render(); });
+      b.classList.add('rl-ag-day'); b.setAttribute('aria-label', fmtData(x)); g.appendChild(b);
+    });
+    g = $('[data-g="hora"]'); g.innerHTML = '';
+    HORAS.forEach(function (p) {
+      var col = document.createElement('div'); col.innerHTML = '<span>' + p[0] + '</span>';
+      p[1].forEach(function (h) { col.appendChild(btn(h.replace(':', 'h').replace('h00', 'h'), null, S.hora === h, function () { S.hora = h; render(); })); });
+      g.appendChild(col);
+    });
+    var nome = $('[data-f="nome"]').value.trim();
+    var ok = S.dia !== null && S.hora && nome;
+    $('.rl-ag-sum').textContent = (S.dia !== null && S.hora)
+      ? fmtData(dias[S.dia]) + ' às ' + S.hora.replace(':', 'h').replace('h00', 'h') + ' · ' + S.fmt
+      : 'Escolha um dia e um horário para ver o resumo.';
+    $('.rl-ag-go').disabled = !ok;
+    $('.rl-ag-go').textContent = ok ? 'Confirmar pelo WhatsApp' : (nome ? 'Escolha o dia e o horário' : 'Preencha seu nome para confirmar');
+  }
+  ov.addEventListener('input', function (e) { if (e.target.matches('[data-f]')) render(); });
+  var last = null;
+  function open(e) { if (e) e.preventDefault(); last = document.activeElement; render(); ov.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(function () { $('.rl-ag-x').focus(); }, 30); }
+  function close() { ov.classList.remove('open'); document.body.style.overflow = ''; if (last && last.focus) last.focus(); if (location.hash === '#agendar') history.replaceState(null, '', location.pathname); }
+  $('.rl-ag-x').addEventListener('click', close);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
+  $('.rl-ag-go').addEventListener('click', function () {
+    var nome = $('[data-f="nome"]').value.trim(), tel = $('[data-f="tel"]').value.trim();
+    var msg = 'Olá, Matheus! Quero agendar uma conversa pelo site da Rossi Life.\n' +
+      'Nome: ' + nome + (tel ? '\nWhatsApp: ' + tel : '') +
+      '\nDia: ' + fmtData(dias[S.dia]) + '\nHorário: ' + S.hora.replace(':', 'h').replace('h00', 'h') + '\nFormato: ' + S.fmt;
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    close();
+  });
+
+  // gatilhos: botões "Agendar conversa", [data-agendar] e o link #agendar
+  document.querySelectorAll('a,button').forEach(function (el) {
+    var t = (el.textContent || '').trim().toLowerCase();
+    if (el.hasAttribute('data-agendar') || t === 'agendar conversa' || t === 'agendar um horário') el.addEventListener('click', open);
+  });
+  if (location.hash === '#agendar') open();
+  window.rossiAgendar = open;
+})();
