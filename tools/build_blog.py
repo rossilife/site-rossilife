@@ -82,7 +82,7 @@ HEAD = '''<!doctype html>
 <meta property="og:title" content="{ogtitle}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site}/img/logo-horizontal.png">
+<meta property="og:image" content="{site}/img/logo-horizontal.png?v=2">
 <meta name="theme-color" content="#002D4F">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -93,14 +93,14 @@ HEAD = '''<!doctype html>
 </head>
 <body>
 <header class="top">
-  <a href="/" aria-label="Rossi Life, página inicial"><img src="/img/logo-horizontal.png" alt="Rossi Life — Proteção &amp; Planejamento Financeiro" class="logo"></a>
+  <a href="/" aria-label="Rossi Life, página inicial"><img src="/img/logo-horizontal.png?v=2" alt="Rossi Life — Proteção &amp; Planejamento Financeiro" class="logo"></a>
   <nav aria-label="Principal"><a href="/#simulador" data-label="Simulador">Simulador</a><a href="/#protecao" data-label="Proteção em vida">Proteção em vida</a><a href="/blog/" data-label="Blog">Blog</a></nav>
   <a href="/#contato" class="btn">Agendar conversa</a>
 </header>
 '''
 
 FOOT = '''<section class="cta">
-  <img src="/img/brasao.png" alt="" aria-hidden="true">
+  <img src="/img/brasao.png?v=2" alt="" aria-hidden="true">
   <h2>Quer saber quanto de proteção faz sentido para você?</h2>
   <p>Use o simulador do site ou fale direto comigo. A primeira conversa é sem compromisso.</p>
   <div class="cta-btns"><a href="/#simulador" class="btn">Simular minha proteção</a><a href="{wa}" class="btn ghost" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
