@@ -27,6 +27,7 @@ html{scroll-behavior:smooth}
 @keyframes rl-fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes rl-glow{0%,100%{box-shadow:0 0 0 1px rgba(227,207,89,0.35),0 0 0 0 rgba(227,207,89,0.25)}50%{box-shadow:0 0 0 1px rgba(227,207,89,0.6),0 0 0 22px rgba(227,207,89,0)}}
 .grid-beige{background-image:linear-gradient(rgba(183,143,60,0.22) 1px,transparent 1px),linear-gradient(90deg,rgba(183,143,60,0.22) 1px,transparent 1px);background-size:72px 72px}
+.hero-bg{background-image:linear-gradient(rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,#FFFFFF 0%,#F5F8FB 38%,#D6E2EC 100%);background-size:72px 72px,72px 72px,100% 100%}
 .grid-light{background-image:linear-gradient(rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(5,93,158,0.13) 1px,transparent 1px);background-size:72px 72px}
 @keyframes rl-word-a{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes rl-word-b{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -82,13 +83,14 @@ img{max-width:100%}
         </div>
       </div>
       <a href="#sobre" class="navlink" data-label="Sobre">Sobre</a>
+      <a href="minha-historia/" class="navlink" data-label="Nossa história">Nossa história</a>
       <a href="#faq" class="navlink" data-label="Dúvidas">Dúvidas</a>
     </nav>
     <a href="#contato" class="btn-navy" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#002D4F;color:#F4F1EA;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Agendar conversa</a>
   </header>
 
   <!-- ============ HERO ============ -->
-  <section id="topo" class="grid-light" style="position:relative;overflow:hidden;background-color:#FFFFFF;color:#201E1E;padding:96px 64px 120px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+  <section id="topo" class="hero-bg" style="position:relative;overflow:hidden;background-color:#FFFFFF;color:#201E1E;padding:96px 64px 120px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
     <div class="fade" style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:30px;position:relative">
       <div style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#055D9E"><span style="display:block;width:44px;height:1px;background:#B78F3C"></span>Proteção &amp; Planejamento Financeiro</div>
       <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(52px,7vw,104px);line-height:0.95;letter-spacing:-0.015em;color:#002D4F">Proteja sua<br><span id="hero-word" class="word-a" style="font-style:italic;font-weight:600;color:#002D4F;transition:color .4s ease">família.</span></h1>
@@ -117,17 +119,17 @@ img{max-width:100%}
           <img src="img/brasao.png" alt="Brasão da Rossi Life" style="width:50%;height:auto;display:block">
         </div>
         <div class="float" style="position:absolute;top:5%;left:-2%;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#002D4F;color:#F4F1EA;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3CF59" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M5 11.5h3.5l1.5-2.5 2.5 5 1.5-2.5H19"/></svg>Doença grave</div>
-        <div class="float" style="position:absolute;top:24%;right:-5%;animation-delay:-1.5s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#002D4F;color:#F4F1EA;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3CF59" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="1.7"/><path d="M11 7.5v5.5h5.5l2 5"/><path d="M8.2 10.6a5.5 5.5 0 1 0 7.6 6.6"/></svg>Invalidez</div>
+        <div class="float" style="position:absolute;top:24%;right:-5%;animation-delay:-1.5s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#055D9E;color:#FFFFFF;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3CF59" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="1.7"/><path d="M11 7.5v5.5h5.5l2 5"/><path d="M8.2 10.6a5.5 5.5 0 1 0 7.6 6.6"/></svg>Invalidez</div>
         <div class="float" style="position:absolute;top:58%;right:-7%;animation-delay:-3s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#E3CF59;color:#002D4F;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#002D4F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6"/><path d="M3 14h18v4"/><path d="M21 14a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.8"/><path d="M15 4v4M13 6h4"/></svg>Renda hospitalar</div>
-        <div class="float" style="position:absolute;bottom:6%;left:8%;animation-delay:-4.5s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#002D4F;color:#F4F1EA;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3CF59" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l7-7"/><path d="M10 14l8.5-8.5a2.1 2.1 0 0 1 3 3L13 17z"/></svg>Cirurgia</div>
-        <div class="float" style="position:absolute;top:42%;left:-8%;animation-delay:-2.2s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#002D4F;color:#F4F1EA;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3CF59" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10c.7.5 1.6.7 2.5.5a2.5 2.5 0 1 0-2.9-3.6 2.5 2.5 0 1 0-3.6-2.9c-.2.9 0 1.8.5 2.5L7 13c-.7-.5-1.6-.7-2.5-.5a2.5 2.5 0 1 0 2.9 3.6 2.5 2.5 0 1 0 3.6 2.9c.2-.9 0-1.8-.5-2.5z"/></svg>Fraturas</div>
+        <div class="float" style="position:absolute;bottom:6%;left:8%;animation-delay:-4.5s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#FFFFFF;color:#002D4F;border:1px solid #B78F3C;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B78F3C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l7-7"/><path d="M10 14l8.5-8.5a2.1 2.1 0 0 1 3 3L13 17z"/></svg>Cirurgia</div>
+        <div class="float" style="position:absolute;top:42%;left:-8%;animation-delay:-2.2s;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:#201E1E;color:#F4F1EA;font-size:13px;font-weight:600;border-radius:999px;box-shadow:0 14px 30px rgba(0,45,79,0.22)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3CF59" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10c.7.5 1.6.7 2.5.5a2.5 2.5 0 1 0-2.9-3.6 2.5 2.5 0 1 0-3.6-2.9c-.2.9 0 1.8.5 2.5L7 13c-.7-.5-1.6-.7-2.5-.5a2.5 2.5 0 1 0 2.9 3.6 2.5 2.5 0 1 0 3.6 2.9c.2-.9 0-1.8-.5-2.5z"/></svg>Fraturas</div>
       </div>
     </div>
   </section>
 
   <!-- ============ MARQUEE ============ -->
-  <div aria-hidden="true" style="overflow:hidden;background:#201E1E;border-top:1px solid #B78F3C;border-bottom:1px solid #B78F3C;padding:18px 0">
-    <div class="marquee" style="display:flex;width:max-content;gap:48px;font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:#E3CF59;white-space:nowrap">
+  <div aria-hidden="true" style="overflow:hidden;background:#201E1E;border-top:1px solid #B78F3C;border-bottom:1px solid #B78F3C;padding:9px 0">
+    <div class="marquee" style="display:flex;width:max-content;gap:34px;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:#E3CF59;white-space:nowrap">
       <span>Proteção</span><span style="color:#B78F3C">✦</span><span>Planejamento</span><span style="color:#B78F3C">✦</span><span>Família</span><span style="color:#B78F3C">✦</span><span>Renda</span><span style="color:#B78F3C">✦</span><span>Legado</span><span style="color:#B78F3C">✦</span><span>Tranquilidade</span><span style="color:#B78F3C">✦</span>
       <span>Proteção</span><span style="color:#B78F3C">✦</span><span>Planejamento</span><span style="color:#B78F3C">✦</span><span>Família</span><span style="color:#B78F3C">✦</span><span>Renda</span><span style="color:#B78F3C">✦</span><span>Legado</span><span style="color:#B78F3C">✦</span><span>Tranquilidade</span><span style="color:#B78F3C">✦</span>
     </div>
@@ -172,58 +174,58 @@ img{max-width:100%}
   </section>
 
   <!-- ============ SIMULADOR ============ -->
-  <section id="simulador" class="grid-bg" style="display:flex;flex-direction:column;gap:56px;padding:120px 64px;background-color:#002D4F;color:#F4F1EA;box-sizing:border-box">
+  <section id="simulador" class="grid-beige" style="display:flex;flex-direction:column;gap:56px;padding:120px 64px;background-color:#F4F1EA;color:#201E1E;box-sizing:border-box">
     <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end">
       <div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
-        <div style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#E3CF59"><span style="display:block;width:44px;height:1px;background:#E3CF59"></span>Simulador de proteção</div>
-        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,4.6vw,64px);line-height:1.02">Quanto de proteção a sua família <span style="font-style:italic;color:#E3CF59">realmente</span> precisa?</h2>
+        <div style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#055D9E"><span style="display:block;width:44px;height:1px;background:#B78F3C"></span>Simulador de proteção</div>
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,4.6vw,64px);line-height:1.02;color:#002D4F">Quanto de proteção a sua família <span style="font-style:italic;color:#A07B2E">realmente</span> precisa?</h2>
       </div>
-      <p style="margin:0;max-width:380px;font-size:15px;line-height:1.6;color:#C9D3DD">Arraste os controles. O número ao lado muda em tempo real.</p>
+      <p style="margin:0;max-width:380px;font-size:15px;line-height:1.6;color:#4A4D55">Arraste os controles. O número ao lado muda em tempo real.</p>
     </div>
 
     <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:stretch">
-      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:30px;padding:40px;background:rgba(244,241,234,0.04);border:1px solid rgba(227,207,89,0.25);box-sizing:border-box">
+      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:30px;padding:40px;background:#FFFFFF;border:1px solid #E3DCCB;box-sizing:border-box">
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-renda" style="font-size:14px;color:#C9D3DD">Renda mensal da casa</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#F4F1EA"><span data-o="rendaTxt"></span></span></div>
-          <input id="s-renda" class="rng" type="range" min="2000" max="80000" step="500" value="12000" data-k="renda">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-renda" style="font-size:14px;color:#4A4D55">Renda mensal da casa</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#002D4F"><span data-o="rendaTxt"></span></span></div>
+          <input id="s-renda" class="rng-light" type="range" min="2000" max="80000" step="500" value="12000" data-k="renda">
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-anos" style="font-size:14px;color:#C9D3DD">Por quantos anos garantir esse padrão</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#F4F1EA"><span data-o="anosTxt"></span></span></div>
-          <input id="s-anos" class="rng" type="range" min="1" max="20" step="1" value="5" data-k="anos">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-anos" style="font-size:14px;color:#4A4D55">Por quantos anos garantir esse padrão</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#002D4F"><span data-o="anosTxt"></span></span></div>
+          <input id="s-anos" class="rng-light" type="range" min="1" max="20" step="1" value="5" data-k="anos">
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-div" style="font-size:14px;color:#C9D3DD">Dívidas e financiamentos</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#F4F1EA"><span data-o="dividasTxt"></span></span></div>
-          <input id="s-div" class="rng" type="range" min="0" max="2000000" step="10000" value="300000" data-k="dividas">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-div" style="font-size:14px;color:#4A4D55">Dívidas e financiamentos</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#002D4F"><span data-o="dividasTxt"></span></span></div>
+          <input id="s-div" class="rng-light" type="range" min="0" max="2000000" step="10000" value="300000" data-k="dividas">
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-res" style="font-size:14px;color:#C9D3DD">Reservas e investimentos que você já tem</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#F4F1EA"><span data-o="reservasTxt"></span></span></div>
-          <input id="s-res" class="rng" type="range" min="0" max="2000000" step="10000" value="80000" data-k="reservas">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="s-res" style="font-size:14px;color:#4A4D55">Reservas e investimentos que você já tem</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#002D4F"><span data-o="reservasTxt"></span></span></div>
+          <input id="s-res" class="rng-light" type="range" min="0" max="2000000" step="10000" value="80000" data-k="reservas">
         </div>
       </div>
 
-      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px;padding:40px;background:#F4F1EA;color:#201E1E;box-sizing:border-box;position:relative">
+      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px;padding:40px;background:#002D4F;color:#F4F1EA;box-sizing:border-box;position:relative">
         <div aria-hidden="true" style="position:absolute;top:14px;left:14px;right:14px;bottom:14px;border:1px solid #B78F3C;pointer-events:none"></div>
         <div style="display:flex;flex-direction:column;gap:6px;position:relative">
-          <span style="font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#055D9E">Proteção estimada</span>
-          <span aria-live="polite" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(52px,6vw,84px);line-height:1;color:#002D4F"><span data-o="totalTxt"></span></span>
-          <span style="font-size:15px;line-height:1.6;color:#4A4D55">Para manter o padrão da casa por <span data-o="anosTxt"></span> e quitar as dívidas, já descontando o que você tem guardado.</span>
+          <span style="font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#E3CF59">Proteção estimada</span>
+          <span aria-live="polite" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(52px,6vw,84px);line-height:1;color:#E3CF59"><span data-o="totalTxt"></span></span>
+          <span style="font-size:15px;line-height:1.6;color:#C9D3DD">Para manter o padrão da casa por <span data-o="anosTxt"></span> e quitar as dívidas, já descontando o que você tem guardado.</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;position:relative">
-          <div style="display:flex;height:16px;width:100%;background:#E3DCCB;overflow:hidden">
-            <div id="bar-manter" style="width:0%;background:#002D4F;transition:width .35s ease"></div>
-            <div id="bar-dividas" style="width:0%;background:#B78F3C;transition:width .35s ease"></div>
+          <div style="display:flex;height:16px;width:100%;background:rgba(244,241,234,0.15);overflow:hidden">
+            <div id="bar-manter" style="width:0%;background:#E3CF59;transition:width .35s ease"></div>
+            <div id="bar-dividas" style="width:0%;background:#7FB2DE;transition:width .35s ease"></div>
           </div>
           <div style="display:flex;height:6px;width:100%;background:transparent">
-            <div id="bar-reservas" style="width:0%;background:repeating-linear-gradient(90deg,#055D9E 0 6px,transparent 6px 10px);transition:width .35s ease"></div>
+            <div id="bar-reservas" style="width:0%;background:repeating-linear-gradient(90deg,#F4F1EA 0 6px,transparent 6px 10px);transition:width .35s ease"></div>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;position:relative">
-          <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E3DCCB;font-size:15px"><span style="display:inline-flex;align-items:center;gap:10px"><span style="width:12px;height:12px;background:#002D4F;display:inline-block"></span>Manter o padrão da família</span><strong style="color:#002D4F"><span data-o="manterTxt"></span></strong></div>
-          <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E3DCCB;font-size:15px"><span style="display:inline-flex;align-items:center;gap:10px"><span style="width:12px;height:12px;background:#B78F3C;display:inline-block"></span>Quitar dívidas e financiamentos</span><strong style="color:#002D4F"><span data-o="dividasTxt"></span></strong></div>
-          <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:15px"><span style="display:inline-flex;align-items:center;gap:10px"><span style="width:12px;height:4px;background:#055D9E;display:inline-block"></span>Menos o que você já tem</span><strong style="color:#055D9E">− <span data-o="reservasTxt"></span></strong></div>
+          <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(244,241,234,0.15);font-size:15px"><span style="display:inline-flex;align-items:center;gap:10px"><span style="width:12px;height:12px;background:#E3CF59;display:inline-block"></span>Manter o padrão da família</span><strong style="color:#F4F1EA"><span data-o="manterTxt"></span></strong></div>
+          <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(244,241,234,0.15);font-size:15px"><span style="display:inline-flex;align-items:center;gap:10px"><span style="width:12px;height:12px;background:#7FB2DE;display:inline-block"></span>Quitar dívidas e financiamentos</span><strong style="color:#F4F1EA"><span data-o="dividasTxt"></span></strong></div>
+          <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:15px"><span style="display:inline-flex;align-items:center;gap:10px"><span style="width:12px;height:4px;background:#F4F1EA;display:inline-block"></span>Menos o que você já tem</span><strong style="color:#C9D3DD">− <span data-o="reservasTxt"></span></strong></div>
         </div>
-        <a href="#contato" class="btn-navy" style="position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;background:#002D4F;color:#F4F1EA;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0.04em">Validar esse número com o Matheus</a>
-        <p style="position:relative;margin:0;font-size:12px;line-height:1.6;color:#5A5D64">Simulação educativa e simplificada. Não é cotação nem proposta: o valor e as coberturas certas saem da conversa de planejamento.</p>
+        <a href="#contato" class="btn-gold" style="position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;background:#E3CF59;color:#002D4F;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0.04em">Validar esse número com o Matheus</a>
+        <p style="position:relative;margin:0;font-size:12px;line-height:1.6;color:#AFC0CF">Simulação educativa e simplificada. Não é cotação nem proposta: o valor e as coberturas certas saem da conversa de planejamento.</p>
       </div>
     </div>
   </section>

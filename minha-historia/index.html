@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
 body{margin:0;background:#F4F1EA;font-family:'Inter',system-ui,sans-serif;color:#201E1E}
 a{color:#055D9E}a:hover{color:#002D4F}
@@ -23,6 +24,7 @@ html{scroll-behavior:smooth}
 @keyframes rl-fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes rl-glow{0%,100%{box-shadow:0 0 0 1px rgba(227,207,89,0.35),0 0 0 0 rgba(227,207,89,0.25)}50%{box-shadow:0 0 0 1px rgba(227,207,89,0.6),0 0 0 22px rgba(227,207,89,0)}}
 .grid-beige{background-image:linear-gradient(rgba(183,143,60,0.22) 1px,transparent 1px),linear-gradient(90deg,rgba(183,143,60,0.22) 1px,transparent 1px);background-size:72px 72px}
+.hero-bg{background-image:linear-gradient(rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,#FFFFFF 0%,#F5F8FB 38%,#D6E2EC 100%);background-size:72px 72px,72px 72px,100% 100%}
 .grid-light{background-image:linear-gradient(rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(5,93,158,0.13) 1px,transparent 1px);background-size:72px 72px}
 @keyframes rl-word-a{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes rl-word-b{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -38,6 +40,7 @@ html{scroll-behavior:smooth}
 .rng-light{width:100%;height:28px;accent-color:#002D4F;cursor:pointer;margin:0}
 .lift{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
 .lift:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,45,79,0.16)}
+.dd{position:relative;display:inline-flex}.ddbtn{background:transparent;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;flex-direction:row!important;gap:6px}.ddbtn::after{content:none!important}.dd-menu{position:absolute;top:100%;left:0;min-width:230px;padding:8px 0;background:#FFFFFF;border:1px solid #E3DCCB;border-top:2px solid #B78F3C;box-shadow:0 18px 40px rgba(0,45,79,0.14);display:none;z-index:40}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}.dd:hover .ddbtn,.dd:focus-within .ddbtn{background:#002D4F;color:#FFFFFF;font-weight:700}.dd-menu a{display:block;padding:13px 18px;color:#002D4F;text-decoration:none;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}.dd-menu a:hover,.dd-menu a:focus-visible{background:#002D4F;color:#FFFFFF;font-weight:700;outline:none}
 .opt{transition:background .2s ease,border-color .2s ease,color .2s ease}
 .opt:hover{border-color:#B78F3C;background:#FBF8F1}
 .navlink{display:inline-flex;flex-direction:column;align-items:center;padding:9px 10px;color:#002D4F;text-decoration:none;transition:background .2s ease,color .2s ease}.navlink::after{content:attr(data-label);font-weight:700;height:0;overflow:hidden;visibility:hidden}.navlink:hover,.navlink:focus-visible{background:#002D4F;color:#FFFFFF;font-weight:700;outline:none}
@@ -59,12 +62,24 @@ img{max-width:100%}
 </head>
 <body>
 <div style="display:flex;flex-direction:column;width:100%;background:#F4F1EA;font-family:'Inter',system-ui,sans-serif;color:#201E1E">
-  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 64px;background:#FFFFFF;border-bottom:1px solid #E3DCCB;box-sizing:border-box">
-    <a href="/" aria-label="Rossi Life, página inicial"><img src="/img/logo-horizontal.png" alt="Rossi Life — Proteção &amp; Planejamento Financeiro" style="height:48px;width:auto;display:block"></a>
+  <header style="position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:18px 64px;background:#FFFFFF;border-bottom:1px solid #E3DCCB;box-sizing:border-box">
+    <a href="/" aria-label="Rossi Life, início" style="display:block"><img src="/img/logo-horizontal.png" alt="Rossi Life — Proteção &amp; Planejamento Financeiro" style="height:50px;width:auto;display:block"></a>
     <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase">
-      <a href="/#simulador" class="navlink" data-label="Simulador">Simulador</a><a href="/#protecao" class="navlink" data-label="Proteção em vida">Proteção em vida</a><a href="/blog/" class="navlink" data-label="Blog">Blog</a>
+      <a href="/#simulador" class="navlink" data-label="Simulador">Simulador</a>
+      <a href="/#diagnostico" class="navlink" data-label="Diagnóstico">Diagnóstico</a>
+      <div class="dd">
+        <button type="button" class="navlink ddbtn" aria-haspopup="true">Produtos <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" role="menu" aria-label="Produtos">
+          <a href="/#protecao" role="menuitem">Proteção em vida</a>
+          <a href="/#seguro-de-vida" role="menuitem">Seguro de vida</a>
+          <a href="/#saude" role="menuitem">Plano de saúde</a>
+        </div>
+      </div>
+      <a href="/#sobre" class="navlink" data-label="Sobre">Sobre</a>
+      <a href="/minha-historia/" class="navlink" data-label="Nossa história">Nossa história</a>
+      <a href="/#faq" class="navlink" data-label="Dúvidas">Dúvidas</a>
     </nav>
-    <a href="https://wa.me/5511954231336?text=Ol%C3%A1%2C%20Matheus%21%20Li%20a%20sua%20hist%C3%B3ria%20no%20site%20da%20Rossi%20Life%20e%20quero%20conversar%20sobre%20prote%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn-navy" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#002D4F;color:#F4F1EA;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Falar comigo</a>
+    <a href="/#contato" class="btn-navy" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#002D4F;color:#F4F1EA;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Agendar conversa</a>
   </header>
 
   <section class="grid-light" style="position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:26px;padding:120px 24px 110px;background-color:#FFFFFF;text-align:center;box-sizing:border-box">
