@@ -1,0 +1,237 @@
+(function () {
+  'use strict';
+  var brl = function (v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); };
+  var big = function (v) {
+    return v >= 1000000
+      ? 'R$ ' + (v / 1000000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' mi'
+      : brl(v);
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var out = function (k, v) {
+    document.querySelectorAll('[data-o="' + k + '"]').forEach(function (el) { el.textContent = v; });
+  };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Palavra que troca no topo ---------- */
+  var words = ['família', 'renda', 'empresa', 'história'];
+  var colors = ['#002D4F', '#055D9E', '#201E1E', '#A07B2E'];
+  var wi = 0, hw = $('hero-word');
+  if (hw) {
+    setInterval(function () {
+      wi = (wi + 1) % words.length;
+      hw.textContent = words[wi] + '.';
+      hw.style.color = colors[wi];
+      if (!reduceMotion) hw.className = wi % 2 ? 'word-b' : 'word-a';
+    }, 2600);
+  }
+
+  /* ---------- Estado dos simuladores ---------- */
+  var S = { renda: 12000, anos: 5, dividas: 300000, reservas: 80000, custo: 9000, reserva2: 45000, dif: 400 };
+  document.querySelectorAll('input[data-k]').forEach(function (inp) {
+    S[inp.dataset.k] = Number(inp.value);
+    inp.addEventListener('input', function () { S[inp.dataset.k] = Number(inp.value); render(); });
+  });
+
+  /* ---------- Grade de 24 meses ---------- */
+  var cellsBox = $('cells'), cells = [];
+  if (cellsBox) {
+    for (var i = 0; i < 24; i++) {
+      var c = document.createElement('div');
+      c.style.cssText = 'aspect-ratio:1/1;border:1px solid rgba(244,241,234,0.22);display:flex;align-items:center;justify-content:center;font-size:11px;color:#8F8B83;transition:background .3s ease';
+      c.textContent = i + 1;
+      cellsBox.appendChild(c);
+      cells.push(c);
+    }
+  }
+
+  function render() {
+    // Simulador de proteção
+    var manter = S.renda * 12 * S.anos;
+    var bruto = manter + S.dividas;
+    var total = Math.max(bruto - S.reservas, 0);
+    var pct = function (v) { return bruto > 0 ? Math.min(v / bruto * 100, 100).toFixed(1) : '0'; };
+    out('rendaTxt', brl(S.renda));
+    out('anosTxt', S.anos === 1 ? '1 ano' : S.anos + ' anos');
+    out('dividasTxt', brl(S.dividas));
+    out('reservasTxt', brl(S.reservas));
+    out('manterTxt', brl(manter));
+    out('totalTxt', big(total));
+    if ($('bar-manter')) $('bar-manter').style.width = pct(manter) + '%';
+    if ($('bar-dividas')) $('bar-dividas').style.width = pct(S.dividas) + '%';
+    if ($('bar-reservas')) $('bar-reservas').style.width = pct(S.reservas) + '%';
+
+    // E se você parar?
+    var meses = S.custo > 0 ? Math.floor(S.reserva2 / S.custo) : 0;
+    var mesesTxt = meses >= 24 ? '24+ meses' : meses === 0 ? 'menos de 1 mês' : meses === 1 ? '1 mês' : meses + ' meses';
+    out('custoTxt', brl(S.custo));
+    out('reserva2Txt', brl(S.reserva2));
+    out('mesesTxt', mesesTxt);
+    if (cellsBox) cellsBox.setAttribute('aria-label', 'Sua reserva cobre ' + mesesTxt + ' de 24');
+    cells.forEach(function (el, idx) {
+      var on = idx < meses;
+      el.style.background = on ? '#E3CF59' : 'transparent';
+      el.style.borderColor = on ? '#E3CF59' : 'rgba(244,241,234,0.22)';
+      el.style.color = on ? '#201E1E' : '#8F8B83';
+    });
+    var vt, vx, vc;
+    if (meses < 6) { vt = 'Zona de risco'; vc = '#F2A65A'; vx = 'Uma cirurgia, uma fratura ou uma internação mais longa pode consumir sua reserva antes de você voltar a trabalhar.'; }
+    else if (meses < 12) { vt = 'Atenção'; vc = '#E3CF59'; vx = 'Sua reserva dá fôlego, mas um imprevisto sério ainda colocaria o seu planejamento em jogo.'; }
+    else { vt = 'Bom fôlego'; vc = '#8FD3A8'; vx = 'Ótimo ponto de partida. A proteção entra para que a reserva continue sendo para os seus planos, não para o imprevisto.'; }
+    if ($('verdict-title')) { $('verdict-title').textContent = vt; $('verdict-title').style.color = vc; }
+    if ($('verdict-box')) $('verdict-box').style.borderColor = vc;
+    out('verdictText', vx);
+
+    // Plano de saúde
+    out('difTxt', brl(S.dif));
+    out('difAnoTxt', brl(S.dif * 12));
+  }
+  render();
+
+  /* ---------- Proteção em vida (abas) ---------- */
+  var T = [
+    { title: 'Doença grave', acontece: 'Um diagnóstico como câncer, infarto ou AVC muda a rotina, a agenda de trabalho e as contas da casa de uma hora para outra.', ajuda: 'Uma indenização em vida, para você focar no tratamento e na recuperação sem desmontar o planejamento da família.' },
+    { title: 'Invalidez', acontece: 'Um acidente pode tirar, de forma permanente, parte da sua capacidade de trabalhar.', ajuda: 'Um capital para reorganizar a vida e proteger a renda que deixaria de existir.' },
+    { title: 'Fraturas', acontece: 'Do futebol de fim de semana a um tombo em casa ou um acidente de trânsito.', ajuda: 'Indenização para o imprevisto do dia a dia, sem mexer na sua reserva.' },
+    { title: 'Cirurgia', acontece: 'Uma cirurgia significa dias fora do trabalho e gastos que não estavam no orçamento.', ajuda: 'Um valor pago pela cirurgia coberta, para você se recuperar com tranquilidade.' },
+    { title: 'Internação', acontece: 'Cada dia internado é um dia sem produzir, principalmente para quem é autônomo.', ajuda: 'Uma renda por dia de internação, que ajuda a manter as contas em dia enquanto você se recupera.' }
+  ];
+  var tabsBox = $('tabs'), tabBtns = [];
+  function pickTab(i) {
+    tabBtns.forEach(function (b, j) {
+      var sel = i === j;
+      b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      b.style.background = sel ? '#002D4F' : '#FFFFFF';
+      b.style.color = sel ? '#F4F1EA' : '#002D4F';
+      b.style.borderColor = sel ? '#002D4F' : '#D8CFBC';
+      b.firstChild.style.color = sel ? '#E3CF59' : '#B78F3C';
+    });
+    out('panel.n', '0' + (i + 1));
+    out('panel.title', T[i].title);
+    out('panel.acontece', T[i].acontece);
+    out('panel.ajuda', T[i].ajuda);
+  }
+  if (tabsBox) {
+    T.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.style.cssText = "display:flex;align-items:center;gap:18px;min-height:64px;padding:0 24px;text-align:left;font-family:'Inter',sans-serif;font-size:17px;font-weight:600;cursor:pointer;border:1px solid #D8CFBC";
+      var n = document.createElement('span');
+      n.style.cssText = "font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500";
+      n.textContent = '0' + (i + 1);
+      b.appendChild(n);
+      b.appendChild(document.createTextNode(t.title));
+      b.addEventListener('click', function () { pickTab(i); });
+      tabsBox.appendChild(b);
+      tabBtns.push(b);
+    });
+    pickTab(0);
+  }
+
+  /* ---------- Diagnóstico de 1 minuto ---------- */
+  var Q = [
+    { t: 'Alguém depende da sua renda hoje?', o: [['Sim, a família depende de mim', 3], ['Em parte, dividimos as contas', 2], ['Não, só eu', 0]] },
+    { t: 'Como você trabalha?', o: [['Sou autônomo ou profissional liberal', 3], ['Sou empresário ou sócio', 2], ['Tenho carteira assinada', 1]] },
+    { t: 'Você tem dívidas ou financiamentos?', o: [['Sim: imóvel, carro ou empresa', 2], ['Pequenas, nada relevante', 1], ['Não tenho', 0]] },
+    { t: 'Se parasse de trabalhar por 6 meses, sua reserva daria conta?', o: [['Não daria', 3], ['Não tenho certeza', 2], ['Daria com folga', 0]] }
+  ];
+  var q = 0, pts = 0;
+  var arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B78F3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function renderQuiz() {
+    var open = $('quiz-open'), done = $('quiz-done'), opts = $('q-opts');
+    if (!open || !done || !opts) return;
+    if (q < Q.length) {
+      open.style.display = 'flex'; done.style.display = 'none';
+      var p = Math.round(q / Q.length * 100);
+      out('qLabel', 'Pergunta ' + (q + 1) + ' de ' + Q.length);
+      out('qPct', p);
+      $('q-bar').style.width = p + '%';
+      out('qText', Q[q].t);
+      opts.innerHTML = '';
+      Q[q].o.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:0 24px;text-align:left;font-family:'Inter',sans-serif;font-size:16px;color:#201E1E;background:#FFFFFF;border:1px solid #D8CFBC;cursor:pointer";
+        b.innerHTML = '<span></span>' + arrow;
+        b.firstChild.textContent = o[0];
+        b.addEventListener('click', function () { pts += o[1]; q += 1; renderQuiz(); });
+        opts.appendChild(b);
+      });
+    } else {
+      open.style.display = 'none'; done.style.display = 'flex';
+      var level, title, text;
+      if (pts >= 8) { level = 3; title = 'Proteção prioritária'; text = 'Muita coisa depende de você continuar trabalhando, e hoje pouca coisa segura esse risco. Vale montar o seu planejamento de proteção o quanto antes.'; }
+      else if (pts >= 4) { level = 2; title = 'Proteção recomendada'; text = 'Você já tem uma base, mas existem lacunas que um imprevisto deixaria à mostra. Um check-up financeiro mostra exatamente onde estão.'; }
+      else { level = 1; title = 'Bom momento para planejar'; text = 'Sua situação está tranquila, e é justamente agora que a proteção sai nas melhores condições. Planejar com calma é sempre melhor que com pressa.'; }
+      out('resTitle', title);
+      out('resText', text);
+      var bars = $('res-bars');
+      bars.innerHTML = '';
+      for (var k = 1; k <= 3; k++) {
+        var d = document.createElement('div');
+        d.style.cssText = 'flex:1;height:8px;background:' + (k <= level ? '#B78F3C' : '#E3DCCB');
+        bars.appendChild(d);
+      }
+    }
+  }
+  if ($('q-reset')) $('q-reset').addEventListener('click', function () { q = 0; pts = 0; renderQuiz(); });
+  renderQuiz();
+
+  /* ---------- Perguntas frequentes ---------- */
+  var F = [
+    ['Seguro de vida só paga quando a pessoa morre?', 'Não. Existem coberturas em vida, como doença grave, invalidez, fraturas, cirurgia e renda por dia de internação. É proteção para você, enquanto você está aqui.'],
+    ['Seguro de vida cobre despesas médicas?', 'Não. Despesas médicas e hospitalares são papel do plano de saúde. O seguro de vida paga indenizações que você usa como precisar: contas da casa, tratamento, recuperação.'],
+    ['Sou autônomo. Faz sentido para mim?', 'Faz muito. Sem empregador, ficar parado significa ficar sem renda. A proteção cobre justamente esse intervalo.'],
+    ['Quanto custa?', 'Depende da sua idade, da sua saúde, das coberturas e dos valores escolhidos. Por isso a conversa vem antes da proposta: o plano sai do tamanho da sua vida.'],
+    ['A primeira conversa tem compromisso?', 'Nenhum. Ela serve para entender o seu momento e mostrar o que está protegido e o que não está. A decisão é sempre sua.'],
+    ['Vocês também trabalham com plano de saúde?', 'Sim. Analisamos o plano que você tem hoje e buscamos opções com as mesmas coberturas.']
+  ];
+  var faqBox = $('faq-list');
+  if (faqBox) {
+    F.forEach(function (f, i) {
+      var wrap = document.createElement('div');
+      wrap.style.borderBottom = '1px solid #D8CFBC';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', 'faq-a' + i);
+      b.style.cssText = "width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:12px 0;background:transparent;border:0;text-align:left;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#002D4F";
+      var t = document.createElement('span'); t.textContent = f[0];
+      var plus = document.createElement('span');
+      plus.setAttribute('aria-hidden', 'true');
+      plus.style.cssText = "flex:none;font-family:'Inter',sans-serif;font-size:28px;font-weight:300;color:#B78F3C;transition:transform .25s ease";
+      plus.textContent = '+';
+      b.appendChild(t); b.appendChild(plus);
+      var a = document.createElement('p');
+      a.id = 'faq-a' + i;
+      a.hidden = true;
+      a.style.cssText = 'margin:0 0 26px;max-width:680px;font-size:16px;line-height:1.7;color:#4A4D55';
+      a.textContent = f[1];
+      b.addEventListener('click', function () {
+        var openNow = a.hidden;
+        a.hidden = !openNow;
+        b.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+        plus.style.transform = openNow ? 'rotate(45deg)' : 'rotate(0deg)';
+      });
+      wrap.appendChild(b); wrap.appendChild(a);
+      faqBox.appendChild(wrap);
+    });
+  }
+
+  /* ---------- Formulário: abre o WhatsApp com a mensagem pronta ---------- */
+  var form = $('lead-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nome = ($('f-nome').value || '').trim();
+      var whats = ($('f-whats').value || '').trim();
+      var interesse = $('f-int').value;
+      var msg = 'Olá! Vim pelo site da Rossi Life.' +
+        (nome ? '\nNome: ' + nome : '') +
+        (whats ? '\nWhatsApp: ' + whats : '') +
+        '\nTenho interesse em: ' + interesse;
+      window.open('https://wa.me/5511954231336?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  }
+})();

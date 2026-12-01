@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /blog/_posts/
+
+Sitemap: https://rossilife.com.br/sitemap.xml
