@@ -183,7 +183,7 @@ def main():
     # Sitemap
     hoje = datetime.date.today().isoformat()
     urls = [(f'{SITE}/', hoje), (f'{SITE}/blog/', posts[0]['date'].isoformat() if posts else hoje),
-            (f'{SITE}/privacidade.html', hoje)]
+            (f'{SITE}/minha-historia/', hoje), (f'{SITE}/privacidade.html', hoje)]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p['date'].isoformat()) for p in posts]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in urls]
