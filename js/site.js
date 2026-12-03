@@ -363,3 +363,58 @@
   if (location.hash === '#agendar') open();
   window.rossiAgendar = open;
 })();
+
+/* Minha história em cinco capítulos (home) */
+(function () {
+  var box = document.getElementById('cap-btns');
+  if (!box) return;
+  var C = [
+    { n: 'I', t: 'Uma família que ensina', p: ['Venho de uma casa em que cuidar dos outros era rotina. Minha mãe, Katye Ramos, foi professora de educação infantil e passou a vida ensinando crianças a enxergar o mundo.', 'Meu pai, o Mestre Leonardo Rossi, e meu avô, o Mestre Carlos Ramos Filho, são mestres de Hapkido, uma arte marcial que ensina, antes de tudo, a proteger. Com eles aprendi que força só faz sentido quando está a serviço de alguém.'] },
+    { n: 'II', t: 'Seis anos de farda', p: ['Servi seis anos no Exército Brasileiro e sou primeiro-tenente R2 de cavalaria, oficial da reserva.', 'A cavalaria me ensinou a planejar antes de agir, a ler o terreno e a assumir a responsabilidade pelas pessoas que dependem de mim. Missão dada é missão cumprida, e ninguém fica para trás.'] },
+    { n: 'III', t: 'A perda que mudou tudo', p: ['Perder a minha mãe foi o momento mais difícil da minha vida.', 'Além da dor, vi de perto como uma família fica vulnerável quando a vida muda de rumo sem avisar. Ali entendi que proteção não é um papel guardado na gaveta: é o que permite a uma família atravessar o pior momento com dignidade.'] },
+    { n: 'IV', t: 'Rossi Life: proteção como missão', p: ['Em 2025, fundei a Rossi Life com um propósito simples: proteger pessoas.', 'O leão do nosso brasão é o guardião que fica de pé na frente de quem ama. A coroa lembra que cada família é o reino de alguém. E as iniciais M.R.R., gravadas no escudo, são a minha assinatura nesse compromisso.', 'Aqui, o planejamento vem antes do produto, e a verdade vem antes da venda: você sabe o que a proteção cobre e o que ela não cobre.'] },
+    { n: 'V', t: 'O legado continua', p: ['Em homenagem à minha mãe, estou criando o Instituto Katye Ramos, para valorizar professores, incentivar a leitura e apoiar projetos voltados à infância.', 'E sigo no tatame ao lado do meu pai e do meu irmão, levando adiante a linhagem de Hapkido da nossa família. Proteger, ensinar e servir: é isso que eu levo de cada um deles.'] }
+  ];
+  var cur = 0, btns = [];
+  C.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'capbtn';
+    b.style.cssText = "display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:84px;padding:16px 18px;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;background:transparent;transition:background .2s,color .2s,border-color .2s";
+    b.innerHTML = '<span style="font-family:\'Cormorant Garamond\',serif;font-size:26px;font-weight:600;line-height:1"></span><span style="font-size:14px;font-weight:600;line-height:1.3"></span>';
+    b.children[0].textContent = c.n;
+    b.children[1].textContent = c.t;
+    b.addEventListener('click', function () { show(i); });
+    box.appendChild(b);
+    btns.push(b);
+  });
+  function show(i) {
+    cur = i;
+    var c = C[i];
+    btns.forEach(function (b, k) {
+      var on = k === i;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = on ? '#E3CF59' : 'transparent';
+      b.style.color = on ? '#002D4F' : '#F4F1EA';
+      b.style.border = '1px solid ' + (on ? '#E3CF59' : 'rgba(244,241,234,0.3)');
+      b.children[0].style.color = on ? '#002D4F' : '#E3CF59';
+    });
+    document.getElementById('cap-n').textContent = c.n;
+    document.getElementById('cap-t').textContent = c.t;
+    var ps = document.getElementById('cap-ps');
+    ps.innerHTML = '';
+    c.p.forEach(function (t) {
+      var p = document.createElement('p');
+      p.style.cssText = 'margin:0;font-size:17px;line-height:1.8;color:#3B3E45';
+      p.textContent = t;
+      ps.appendChild(p);
+    });
+    document.getElementById('cap-count').textContent = 'Capítulo ' + (i + 1) + ' de 5';
+    document.getElementById('cap-bar').style.width = ((i + 1) * 20) + '%';
+    document.getElementById('cap-next').textContent = i === 4 ? 'Voltar ao início' : 'Próximo capítulo →';
+    document.getElementById('cap-link').href = 'minha-historia/#capitulo-' + (i + 1);
+  }
+  document.getElementById('cap-prev').addEventListener('click', function () { show((cur + 4) % 5); });
+  document.getElementById('cap-next').addEventListener('click', function () { show((cur + 1) % 5); });
+  show(0);
+})();
