@@ -94,7 +94,7 @@ HEAD = '''<!doctype html>
 <body>
 <header class="top">
   <a href="/" aria-label="Rossi Life, página inicial"><img src="/img/logo-horizontal.png?v=2" alt="Rossi Life — Proteção &amp; Planejamento Financeiro" class="logo"></a>
-  <nav aria-label="Principal"><a href="/#simulador" data-label="Simulador">Simulador</a><a href="/#protecao" data-label="Proteção em vida">Proteção em vida</a><a href="/blog/" data-label="Blog">Blog</a></nav>
+  <nav aria-label="Principal"><a href="/#simulador" data-label="Simulador">Simulador</a><a href="/protecao-em-vida/" data-label="Proteção em vida">Proteção em vida</a><a href="/blog/" data-label="Blog">Blog</a></nav>
   <a href="/#agendar" class="btn">Agendar conversa</a>
 </header>
 '''
@@ -183,7 +183,7 @@ def main():
     # Sitemap
     hoje = datetime.date.today().isoformat()
     urls = [(f'{SITE}/', hoje), (f'{SITE}/blog/', posts[0]['date'].isoformat() if posts else hoje),
-            (f'{SITE}/minha-historia/', hoje), (f'{SITE}/privacidade.html', hoje)]
+            (f'{SITE}/minha-historia/', hoje), (f'{SITE}/seguro-de-vida/', hoje), (f'{SITE}/protecao-em-vida/', hoje), (f'{SITE}/plano-de-saude/', hoje), (f'{SITE}/privacidade.html', hoje)]
     urls += [(f'{SITE}/blog/{p["slug"]}/', p['date'].isoformat()) for p in posts]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>' for u, d in urls]

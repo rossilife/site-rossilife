@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de saúde | Rossi Life</title>
+<meta name="description" content="Análise do seu plano de saúde atual e comparação com opções de mesmas coberturas, para pessoas, famílias e empresas. Rossi Life.">
+<link rel="canonical" href="https://rossilife.com.br/plano-de-saude/">
+<meta property="og:title" content="Plano de saúde | Rossi Life">
+<meta property="og:image" content="https://rossilife.com.br/img/logo-horizontal.png">
+<meta name="theme-color" content="#002D4F">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#F4F1EA;font-family:'Inter',system-ui,sans-serif;color:#201E1E}
+a{color:#055D9E}a:hover{color:#002D4F}
+html{scroll-behavior:smooth}
+.grid-bg{background-image:linear-gradient(rgba(227,207,89,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(227,207,89,0.07) 1px,transparent 1px);background-size:72px 72px}
+@keyframes rl-spin{to{transform:rotate(360deg)}}
+@keyframes rl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rl-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rl-fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rl-glow{0%,100%{box-shadow:0 0 0 1px rgba(227,207,89,0.35),0 0 0 0 rgba(227,207,89,0.25)}50%{box-shadow:0 0 0 1px rgba(227,207,89,0.6),0 0 0 22px rgba(227,207,89,0)}}
+.grid-beige{background-image:linear-gradient(rgba(183,143,60,0.22) 1px,transparent 1px),linear-gradient(90deg,rgba(183,143,60,0.22) 1px,transparent 1px);background-size:72px 72px}
+.hero-bg{background-image:linear-gradient(rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,#FFFFFF 0%,#F5F8FB 38%,#D6E2EC 100%);background-size:72px 72px,72px 72px,100% 100%}
+.grid-light{background-image:linear-gradient(rgba(5,93,158,0.13) 1px,transparent 1px),linear-gradient(90deg,rgba(5,93,158,0.13) 1px,transparent 1px);background-size:72px 72px}
+@keyframes rl-word-a{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rl-word-b{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.word-a{display:inline-block;animation:rl-word-a .6s ease both}
+.word-b{display:inline-block;animation:rl-word-b .6s ease both}
+.spin{animation:rl-spin 48s linear infinite}
+.spin-rev{animation:rl-spin 70s linear infinite reverse}
+.float{animation:rl-float 6s ease-in-out infinite}
+.marquee{animation:rl-marquee 38s linear infinite}
+.fade{animation:rl-fade 0.9s ease both}
+.glow{animation:rl-glow 4s ease-in-out infinite}
+.rng{width:100%;height:28px;accent-color:#E3CF59;cursor:pointer;margin:0}
+.rng-light{width:100%;height:28px;accent-color:#002D4F;cursor:pointer;margin:0}
+.lift{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,45,79,0.16)}
+.dd{position:relative;display:inline-flex}.ddbtn{background:transparent;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;flex-direction:row!important;gap:6px}.ddbtn::after{content:none!important}.dd-menu{position:absolute;top:100%;left:0;min-width:230px;padding:8px 0;background:#FFFFFF;border:1px solid #E3DCCB;border-top:2px solid #B78F3C;box-shadow:0 18px 40px rgba(0,45,79,0.14);display:none;z-index:40}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}.dd:hover .ddbtn,.dd:focus-within .ddbtn{background:#002D4F;color:#FFFFFF;font-weight:700}.dd-menu a{display:block;padding:13px 18px;color:#002D4F;text-decoration:none;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap}.dd-menu a:hover,.dd-menu a:focus-visible{background:#002D4F;color:#FFFFFF;font-weight:700;outline:none}
+.opt{transition:background .2s ease,border-color .2s ease,color .2s ease}
+.opt:hover{border-color:#B78F3C;background:#FBF8F1}
+.navlink{display:inline-flex;flex-direction:column;align-items:center;padding:9px 10px;color:#002D4F;text-decoration:none;transition:background .2s ease,color .2s ease}.navlink::after{content:attr(data-label);font-weight:700;height:0;overflow:hidden;visibility:hidden}.navlink:hover,.navlink:focus-visible{background:#002D4F;color:#FFFFFF;font-weight:700;outline:none}
+.btn-gold{transition:background .2s ease}.btn-gold:hover{background:#F0DE78;color:#002D4F}
+.btn-ghost{transition:background .2s ease,color .2s ease}.btn-ghost:hover{background:#F4F1EA;color:#002D4F}
+.btn-navy{transition:background .2s ease}.btn-navy:hover{background:#055D9E;color:#F4F1EA}
+@media (prefers-reduced-motion: reduce){.spin,.spin-rev,.float,.marquee,.fade,.glow,.word-a,.word-b{animation:none}html{scroll-behavior:auto}}
+</style><style>
+img{max-width:100%}
+@media (max-width:1400px){header{padding-left:36px!important;padding-right:36px!important;gap:16px 20px!important}}
+@media (max-width:720px){
+  header,section,footer{padding-left:22px!important;padding-right:22px!important}
+  header{position:static!important;padding-top:14px!important;padding-bottom:14px!important}
+  header nav{display:none!important}
+  #topo{padding-top:56px!important}
+  #topo .float{font-size:11px!important;padding:8px 12px!important}
+}
+</style>
+<link rel="stylesheet" href="/css/extra.css?v=4">
+</head>
+<body>
+<div style="display:flex;flex-direction:column;width:100%;background:#F4F1EA;font-family:'Inter',system-ui,sans-serif;color:#201E1E">
+  <header style="position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:18px 64px;background:#FFFFFF;border-bottom:1px solid #E3DCCB;box-sizing:border-box">
+    <a href="/" aria-label="Rossi Life, início" style="display:block"><img src="/img/logo-horizontal.png?v=2" alt="Rossi Life — Proteção &amp; Planejamento Financeiro" style="height:50px;width:auto;display:block"></a>
+    <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase">
+      <a href="/#simulador" class="navlink" data-label="Simulador">Simulador</a>
+      <a href="/#diagnostico" class="navlink" data-label="Diagnóstico">Diagnóstico</a>
+      <div class="dd">
+        <button type="button" class="navlink ddbtn" aria-haspopup="true">Produtos <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" role="menu" aria-label="Produtos">
+          <a href="/protecao-em-vida/" role="menuitem">Proteção em vida</a>
+          <a href="/seguro-de-vida/" role="menuitem">Seguro de vida</a>
+          <a href="/plano-de-saude/" role="menuitem">Plano de saúde</a>
+        </div>
+      </div>
+      <a href="/#sobre" class="navlink" data-label="Sobre">Sobre</a>
+      <a href="/minha-historia/" class="navlink" data-label="Nossa história">Nossa história</a>
+      <a href="/#faq" class="navlink" data-label="Dúvidas">Dúvidas</a>
+    </nav>
+    <a href="/#contato" class="btn-navy" style="display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:#002D4F;color:#F4F1EA;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Agendar conversa</a>
+  </header>
+
+  <section id="pg-saude" class="hero-bg" style="position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:112px 64px;background-color:#FFFFFF;color:#201E1E;box-sizing:border-box">
+    <div class="fade" style="flex:1.2 1 520px;min-width:0;display:flex;flex-direction:column;gap:26px">
+      <div style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#055D9E"><span style="display:block;width:44px;height:1px;background:#B78F3C"></span>Produtos · Plano de saúde</div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(48px,6vw,86px);line-height:0.98;letter-spacing:-0.01em;color:#002D4F">Saúde e proteção, <span style="font-style:italic;color:#A07B2E">no mesmo plano.</span></h1>
+      <p style="margin:0;font-size:19px;line-height:1.65;color:#4A4D55;max-width:560px">Se você já tem plano ou seguro-saúde, analisamos o que paga hoje e buscamos opções com as mesmas coberturas. Quando houver diferença de valor, ela pode virar mais proteção de renda e de vida.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <button type="button" data-wa="saude" class="btn-navy" style="display:inline-flex;align-items:center;min-height:56px;padding:0 30px;background:#002D4F;color:#F4F1EA;border:0;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.04em">Pedir análise do meu plano</button>
+        <button type="button" data-agendar class="btn-ghost" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:1px solid #002D4F;background:#FFFFFF;color:#002D4F;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;letter-spacing:0.04em">Agendar uma conversa</button>
+      </div>
+    </div>
+    <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;padding:36px;background:#FFFFFF;border:1px solid #E3DCCB;box-shadow:0 30px 60px rgba(0,45,79,0.10);box-sizing:border-box">
+      <span style="font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#055D9E;padding-bottom:8px">Como é a análise</span>
+      <div style="display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid #E3DCCB"><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#B78F3C">01</span><span style="font-size:16px"><strong style="color:#002D4F">Análise</strong> do que você paga, da rede e das carências</span></div>
+      <div style="display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid #E3DCCB"><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#B78F3C">02</span><span style="font-size:16px"><strong style="color:#002D4F">Comparativo</strong> com as mesmas coberturas</span></div>
+      <div style="display:flex;gap:18px;align-items:baseline;padding:18px 0 0"><span style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#B78F3C">03</span><span style="font-size:16px"><strong style="color:#002D4F">Saúde e vida juntas:</strong> um cobre despesas médicas, o outro protege a renda</span></div>
+    </div>
+  </section>
+
+  <section data-rv="s1" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:120px 64px;background:#002D4F;color:#F4F1EA;box-sizing:border-box">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#E3CF59"><span style="display:block;width:44px;height:1px;background:#E3CF59"></span>Simule a ideia</div>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,4.6vw,60px);line-height:1.04">A diferença do plano pode <span style="font-style:italic;color:#E3CF59">virar proteção.</span></h2>
+      <p style="margin:0;font-size:17px;line-height:1.65;color:#C9D3DD;max-width:520px">Arraste e veja quanto uma diferença mensal representa em um ano.</p>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px;padding:44px;background:rgba(244,241,234,0.05);border:1px solid rgba(227,207,89,0.35);box-sizing:border-box">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label for="h-dif" style="font-size:14px;color:#C9D3DD">Se a análise encontrar uma diferença de</label><span style="font-family:'Cormorant Garamond',serif;font-size:28px"><span data-o="difTxt">R$ 400</span>/mês</span></div>
+        <input id="h-dif" class="rng" type="range" min="0" max="2000" step="50" value="400" data-k="dif">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;padding:24px;background:rgba(244,241,234,0.06);border-left:2px solid #E3CF59">
+        <span style="font-size:14px;color:#C9D3DD">Em 12 meses, são</span>
+        <span aria-live="polite" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:56px;line-height:1.05;color:#E3CF59"><span data-o="difAnoTxt">R$ 4.800</span></span>
+        <span style="font-size:14px;line-height:1.6;color:#C9D3DD">que podem reforçar a proteção da sua família.</span>
+      </div>
+      <button type="button" data-wa="saude" class="btn-gold" style="display:flex;align-items:center;justify-content:center;min-height:52px;background:#E3CF59;color:#002D4F;border:0;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.04em">Pedir análise do meu plano</button>
+      <p style="margin:0;font-size:12px;line-height:1.6;color:#AFC0CF">A diferença depende do seu plano atual e das opções disponíveis; nada é prometido antes da análise. [ADICIONAR texto legal das operadoras e registro ANS]</p>
+    </div>
+  </section>
+
+  <section data-rv="s2" style="display:flex;flex-direction:column;gap:44px;padding:120px 64px;background:#FFFFFF;box-sizing:border-box">
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+      <div style="display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#055D9E"><span style="display:block;width:44px;height:1px;background:#B78F3C"></span>Para quem</div>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,4.6vw,60px);line-height:1.04;color:#002D4F">Um plano do tamanho <span style="font-style:italic;color:#A07B2E">de quem você cuida.</span></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+      <div class="lift" style="display:flex;flex-direction:column;gap:12px;padding:32px;background:#F4F1EA"><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#002D4F">Você e sua família</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#4A4D55">Revisão do plano atual, da rede e das carências, para a família inteira.</p></div>
+      <div class="lift" style="display:flex;flex-direction:column;gap:12px;padding:32px;background:#F4F1EA"><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#002D4F">Sua empresa</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#4A4D55">Opções para sócios e colaboradores, com a mesma lógica de análise e comparação.</p></div>
+      <div class="lift" style="display:flex;flex-direction:column;gap:12px;padding:32px;background:#F4F1EA"><h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#002D4F">Quem quer revisar</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#4A4D55">Já tem plano e quer saber se ainda faz sentido? A análise mostra o que mudou.</p></div>
+    </div>
+  </section>
+
+  <section data-rv="s3" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:88px 64px;background:#F4F1EA;box-sizing:border-box;border-top:1px solid #E3DCCB">
+    <h2 style="margin:0;flex:1 1 520px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,3.8vw,52px);line-height:1.08;color:#002D4F">Quer que eu analise o <span style="font-style:italic;color:#A07B2E">seu plano?</span></h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <button type="button" data-wa="saude" class="btn-navy" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;background:#002D4F;color:#F4F1EA;border:0;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.04em">Pedir análise do meu plano</button>
+      <a href="/" class="btn-ghost" style="display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:1px solid #002D4F;color:#002D4F;text-decoration:none;font-size:15px;letter-spacing:0.04em">Voltar ao início</a>
+    </div>
+  </section>
+
+  <footer style="display:flex;flex-direction:column;gap:36px;padding:64px 64px 40px;background:#001A2E;color:#AFC0CF;box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
+      <img src="/img/logo-branco.png" alt="Rossi Life" style="width:132px;height:auto;display:block">
+      <div style="display:flex;flex-wrap:wrap;gap:56px;font-size:14px;line-height:2">
+        <div style="display:flex;flex-direction:column"><strong style="color:#E3CF59;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600">Navegue</strong><a href="/#simulador" style="color:#AFC0CF;text-decoration:none">Simulador</a><a href="/seguro-de-vida/" style="color:#AFC0CF;text-decoration:none">Seguro de vida</a><a href="/protecao-em-vida/" style="color:#AFC0CF;text-decoration:none">Proteção em vida</a><a href="/#diagnostico" style="color:#AFC0CF;text-decoration:none">Diagnóstico</a><a href="/plano-de-saude/" style="color:#AFC0CF;text-decoration:none">Plano de saúde</a><a href="/blog/" style="color:#AFC0CF;text-decoration:none">Blog</a></div>
+        <div style="display:flex;flex-direction:column"><strong style="color:#E3CF59;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600">Contato</strong><a href="https://wa.me/5511954231336?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Rossi%20Life" target="_blank" rel="noopener" style="color:#AFC0CF;text-decoration:none">WhatsApp (11) 95423-1336</a><a href="https://instagram.com/rossilife.seguros" target="_blank" rel="noopener" style="color:#AFC0CF;text-decoration:none">@rossilife.seguros</a><span>São Paulo · Interior de SP</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;padding-top:24px;border-top:1px solid rgba(227,207,89,0.18);font-size:12px;line-height:1.7">
+      <span>Rossi Life Corretora de Seguros LTDA · CPD 280081 · Susep 2521169984 · Corretora Franqueada Life Planner da Prudential do Brasil</span>
+      <span style="font-size:10px">Life Planner é uma marca registrada da The Prudential Insurance Company of America.</span>
+      <span><a href="/privacidade.html" style="color:#AFC0CF">Política de privacidade</a> · Simulações com fins educativos, sem valor de cotação.</span>
+    </div>
+  </footer>
+</div>
+<script src="/js/site.js?v=4" defer></script>
+</body>
+</html>
