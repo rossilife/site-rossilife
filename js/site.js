@@ -14,26 +14,14 @@
 
   /* ---------- Palavra que troca no topo ---------- */
   var words = ['família', 'renda', 'empresa', 'história'];
-  var WC = [['#B78F3C', 'rgba(227,207,89,0.42)'], ['#055D9E', 'rgba(127,178,222,0.40)']];
-  var wi = 0, hw = $('hero-word'), hwrap = $('hero-wrap'), hglow = $('hero-glow');
-  function showWord() {
-    var w = words[wi], c = WC[wi % 2], ln = wi % 2 ? 'rl-lb' : 'rl-la';
-    hw.innerHTML = '';
-    Array.prototype.forEach.call(w, function (ch, i) {
-      var sp = document.createElement('span');
-      sp.className = 'hw-l';
-      sp.textContent = ch;
-      if (!reduceMotion) sp.style.animation = ln + ' .6s cubic-bezier(.2,.8,.2,1) ' + (i * 0.05).toFixed(2) + 's both';
-      hw.appendChild(sp);
-    });
-    hwrap.style.color = c[0];
-    hwrap.setAttribute('aria-label', w);
-    hglow.style.background = 'radial-gradient(ellipse at center,' + c[1] + ' 0%,' + c[1] + ' 38%,rgba(255,255,255,0) 72%)';
-    if (!reduceMotion) hglow.style.animation = (wi % 2 ? 'rl-gl-b' : 'rl-gl-a') + ' .9s ease both';
-  }
-  if (hw && hwrap && hglow) {
-    showWord();
-    setInterval(function () { wi = (wi + 1) % words.length; showWord(); }, 3200);
+  var WC = ['#B78F3C', '#055D9E'];
+  var wi = 0, hw = $('hero-word');
+  if (hw) {
+    setInterval(function () {
+      wi = (wi + 1) % words.length;
+      hw.textContent = words[wi] + '.';
+      hw.style.color = WC[wi % 2];
+    }, 3200);
   }
 
   /* ---------- Estado dos simuladores ---------- */
